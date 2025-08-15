@@ -7,7 +7,7 @@ import { TanStackRouterVite } from '@tanstack/router-plugin/vite'
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  const apiTarget = process.env.VITE_API_TARGET || env.VITE_API_TARGET 
+  const apiTarget = process.env.VITE_API_TARGET || env.VITE_API_TARGET || "https://localhost:8090"
   
   console.log('🔧 Vite Config - Mode:', mode)
   console.log('🔧 Vite Config - Environment variables loaded:', {
