@@ -1,71 +1,38 @@
 import { DashboardData } from './types'
 
 export const mockDashboardData: DashboardData = {
-  snsSuggestRanking: {
-    total: 1053,
-    items: [
-      {
-        id: 1,
-        platform: "Instagram",
-        keywords: ["生成AI", "ファッション", "集客"],
-        content: "来場者の声をリアルタイムで分析！\n「LINE連携の具体的な活用事例が知りたい」\n「自動化でどれくらい工数削減でき…」",
-        target: "マーケティング担当",
-        engagement: {
-          rate: "5.4%",
-          impressions: 5000,
-          distribution_count: 120
-        }
-      },
-      {
-        id: 2,
-        platform: "Twitter",
-        keywords: ["DX", "効率化", "働き方改革"],
-        content: "DXで変わる働き方の新時代。\nリモートワークやハイブリッドワークが当たり前となり、デジタルツールの活用により場所に縛られない柔軟な働き方を実現。",
-        target: "人事・総務担当",
-        engagement: {
-          rate: "4.2%",
-          impressions: 4200,
-          distribution_count: 98
-        }
-      },
-      {
-        id: 3,
-        platform: "LinkedIn",
-        keywords: ["クラウド", "セキュリティ", "インフラ"],
-        content: "クラウドサービス活用術で企業のITインフラを最適化。\nコスト削減とスケーラビリティを実現し、セキュリティも強化されたクラウド環境で、イノベーションの創出を支援。",
-        target: "IT責任者",
-        engagement: {
-          rate: "3.8%",
-          impressions: 3800,
-          distribution_count: 85
-        }
-      },
-      {
-        id: 4,
-        platform: "Facebook",
-        keywords: ["サイバーセキュリティ", "脅威対策", "データ保護"],
-        content: "セキュリティ対策の重要性がますます高まる現代において、サイバー攻撃から企業を守るための包括的なソリューションを提供。",
-        target: "セキュリティ担当",
-        engagement: {
-          rate: "3.1%",
-          impressions: 3100,
-          distribution_count: 72
-        }
-      },
-      {
-        id: 5,
-        platform: "Instagram",
-        keywords: ["デジタルマーケティング", "ROI", "データ分析"],
-        content: "デジタルマーケティング最新動向を踏まえた戦略的アプローチで、顧客エンゲージメントを向上させ、ROIを最大化。",
-        target: "マーケティング担当",
-        engagement: {
-          rate: "2.8%",
-          impressions: 2800,
-          distribution_count: 65
-        }
-      }
-    ]
-  },
+  snsSuggestRanking: [
+    {
+      snsSuggestId: 1,
+      value: "来場者の声をリアルタイムで分析！「LINE連携の具体的な活用事例が知りたい」「自動化でどれくらい工数削減でき…」",
+      rank: 1,
+      openRate: 5.4
+    },
+    {
+      snsSuggestId: 2,
+      value: "DXで変わる働き方の新時代。リモートワークやハイブリッドワークが当たり前となり、デジタルツールの活用により場所に縛られない柔軟な働き方を実現。",
+      rank: 2,
+      openRate: 4.2
+    },
+    {
+      snsSuggestId: 3,
+      value: "クラウドサービス活用術で企業のITインフラを最適化。コスト削減とスケーラビリティを実現し、セキュリティも強化されたクラウド環境で、イノベーションの創出を支援。",
+      rank: 3,
+      openRate: 3.8
+    },
+    {
+      snsSuggestId: 4,
+      value: "セキュリティ対策の重要性がますます高まる現代において、サイバー攻撃から企業を守るための包括的なソリューションを提供。",
+      rank: 4,
+      openRate: 3.1
+    },
+    {
+      snsSuggestId: 5,
+      value: "デジタルマーケティング最新動向を踏まえた戦略的アプローチで、顧客エンゲージメントを向上させ、ROIを最大化。",
+      rank: 5,
+      openRate: 2.8
+    }
+  ],
   
   participants: {
     name: "参加人数",
