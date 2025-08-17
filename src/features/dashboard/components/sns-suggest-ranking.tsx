@@ -9,9 +9,10 @@ import { sendLineBroadcast } from '../../suggests/api'
 
 interface Props {
   data: SnsSuggestApiResponse
+  hideSendButton?: boolean
 }
 
-export function SnsSuggestRankingCard({ data }: Props) {
+export function SnsSuggestRankingCard({ data, hideSendButton = false }: Props) {
   const [showSuccessPopup, setShowSuccessPopup] = useState(false)
   const [showErrorPopup, setShowErrorPopup] = useState(false)
 
@@ -50,13 +51,15 @@ export function SnsSuggestRankingCard({ data }: Props) {
                   </Badge>
                 </div>
               </div>
-                <div className="hidden sm:block">
-                  <SendConfirmDialog onConfirm={() => handleSendConfirm(item.id)}>
-                    <button className="ml-3 p-2 rounded-full border border-green-200 hover:bg-green-50 transition">
-                      <IconSend size={20} className="text-green-500" />
-                    </button>
-                  </SendConfirmDialog>
-                </div>
+                {!hideSendButton && (
+                  <div className="hidden sm:block">
+                    <SendConfirmDialog onConfirm={() => handleSendConfirm(item.id)}>
+                      <button className="ml-3 p-2 rounded-full border border-green-200 hover:bg-green-50 transition">
+                        <IconSend size={20} className="text-green-500" />
+                      </button>
+                    </SendConfirmDialog>
+                  </div>
+                )}
             </div>
           ))}
         </CardContent>

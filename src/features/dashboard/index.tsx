@@ -19,7 +19,12 @@ import { fetchDashboardSummary } from './api'
 import type { DashboardData } from './types'
 import { useState, useEffect } from 'react'
 
-export default function Dashboard() {
+interface DashboardProps {
+  hideSendButton?: boolean
+  publicMode?: boolean
+}
+
+export default function Dashboard({ hideSendButton = false, publicMode = false }: DashboardProps) {
   const [data, setData] = useState<DashboardData>(mockDashboardData)
   const [loading, setLoading] = useState(true)
 
@@ -67,7 +72,7 @@ export default function Dashboard() {
           {/* SNSサジェストランキング */}
           <TabsContent value='overview' className='space-y-4'>
             <div className='grid grid-cols-1 gap-4 w-full'>
-              <SnsSuggestRankingCard data={data.snsSuggestRanking} />
+              <SnsSuggestRankingCard data={data.snsSuggestRanking} hideSendButton={hideSendButton} />
             </div>
             {/* 参加人数 */}
             <div className='grid grid-cols-1 gap-4 lg:grid-cols-2'>
