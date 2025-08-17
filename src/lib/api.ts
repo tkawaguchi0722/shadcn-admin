@@ -51,10 +51,12 @@ export const apiClient = {
   requiresCSRF(endpoint: string, method: string = 'GET'): boolean {
     const csrfEndpoints = [
       { path: '/posts/', methods: ['GET', 'POST', 'PUT', 'DELETE'] },
-      { path: '/line/broadcast/', methods: ['POST'] }
+      { path: '/line/broadcast/', methods: ['POST'] },
+      { path: '/logout', methods: ['POST'] },
+      { path: '/refresh', methods: ['POST'] }
     ]
     
-    return csrfEndpoints.some(({ path, methods }) => 
+    return csrfEndpoints.some(({ path, methods }) =>
       endpoint.includes(path) && methods.includes(method.toUpperCase())
     )
   },
