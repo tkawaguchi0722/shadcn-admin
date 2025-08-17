@@ -64,6 +64,7 @@ export interface CrossAnalysisItem {
 }
 
 export interface DashboardData {
+  updatedAt?: string
   snsSuggestRanking: ApiSnsSuggestRankingItem[]
   participants?: StatCard
   answersCount: StatCard

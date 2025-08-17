@@ -72,7 +72,7 @@ export default function Dashboard({ hideSendButton = false, publicMode = false }
           {/* SNSサジェストランキング */}
           <TabsContent value='overview' className='space-y-4'>
             <div className='grid grid-cols-1 gap-4 w-full'>
-              <SnsSuggestRankingCard data={data.snsSuggestRanking} hideSendButton={hideSendButton} />
+              <SnsSuggestRankingCard data={data.snsSuggestRanking} updatedAt={data.updatedAt} hideSendButton={hideSendButton} />
             </div>
             {/* 参加人数 */}
             <div className='grid grid-cols-1 gap-4 lg:grid-cols-2'>

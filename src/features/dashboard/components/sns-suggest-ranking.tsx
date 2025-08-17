@@ -9,10 +9,11 @@ import { sendLineBroadcast } from '../../suggests/api'
 
 interface Props {
   data: ApiSnsSuggestRankingItem[]
+  updatedAt?: string
   hideSendButton?: boolean
 }
 
-export function SnsSuggestRankingCard({ data, hideSendButton = false }: Props) {
+export function SnsSuggestRankingCard({ data, updatedAt, hideSendButton = false }: Props) {
   const [showSuccessPopup, setShowSuccessPopup] = useState(false)
   const [showErrorPopup, setShowErrorPopup] = useState(false)
 
@@ -34,7 +35,7 @@ export function SnsSuggestRankingCard({ data, hideSendButton = false }: Props) {
             <img src="/images/LINE.svg" alt="LINE" width="24" />
             <CardTitle className="text-xl font-bold">サジェストランキング</CardTitle>
           </div>
-          <span className="text-xs text-gray-400">00:00 更新</span>
+          <span className="text-xs text-gray-400">{updatedAt ? `${updatedAt} 更新` : '00:00 更新'}</span>
         </CardHeader>
         <CardContent className="space-y-3 pt-0">
           {(data || []).map((item) => (

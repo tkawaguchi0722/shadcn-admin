@@ -1,6 +1,7 @@
 import { DashboardData } from './types'
 
 export const mockDashboardData: DashboardData = {
+  updatedAt: "00:00",
   snsSuggestRanking: [
     {
       snsSuggestId: 1,
