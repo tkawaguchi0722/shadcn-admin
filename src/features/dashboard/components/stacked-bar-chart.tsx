@@ -126,7 +126,7 @@ export function StackedBarChart({ data }: StackedBarChartProps) {
   const legendData = 'executiveOfficer' in data[0] ? 
     Object.keys(jobTypeLabels).map(key => ({
       value: jobTypeLabels[key as keyof typeof jobTypeLabels],
-      color: key === 'others' ? '#CC79A7' : 
+      color: key === 'others' ? '#8b8b8b' : 
              key === 'recruitment' ? '#0072B2' :
              key === 'marketing' ? '#56B4E9' :
              key === 'salesStaff' ? '#4E79A7' :

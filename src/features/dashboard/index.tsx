@@ -109,12 +109,12 @@ export default function Dashboard({ hideSendButton = false, publicMode = false }
                     className='h-40 py-4 flex flex-col items-center justify-between border rounded-lg'
                     style={{ backgroundColor: '#E6F9EA' }}
                   >
-                    <div className='text-4xl font-bold' style={{ color: '#06C42C' }}>
-                      <span className='text-6xl'>{index + 1}</span>
-                      <span className='text-2xl'>位</span>
+                    <div className='text-xl xl:text-4xl font-bold' style={{ color: '#06C42C' }}>
+                      <span className='text-3xl xl:text-6xl'>{index + 1}</span>
+                      <span className='text-base xl:text-2xl'>位</span>
                     </div>
-                    <div className='text-4xl font-bold text-center' style={{ color: '#06C42C' }}>{item.name}</div>
-                    <div className='text-lg' style={{ color: '#1A1A1A' }}>{item.value}％</div>
+                    <div className='text-2xl xl:text-4xl font-bold text-center px-1' style={{ color: '#06C42C' }}>{item.name}</div>
+                    <div className='text-base xl:text-lg' style={{ color: '#1A1A1A' }}>{item.value}％</div>
                   </div>
                 ))}
               </div>
@@ -127,7 +127,7 @@ export default function Dashboard({ hideSendButton = false, publicMode = false }
                 <CardHeader>
                   <CardTitle className='text-3xl text-center' style={{ color: '#06C42C' }}>職種別</CardTitle>
                 </CardHeader>
-                <CardContent className='pl-2'>
+                <CardContent className='pl-2 overflow-hidden'>
                   <SimplePieChart data={data.jobPie} />
                 </CardContent>
               </Card>
@@ -135,7 +135,7 @@ export default function Dashboard({ hideSendButton = false, publicMode = false }
                 <CardHeader>
                   <CardTitle className='text-3xl text-center' style={{ color: '#06C42C' }}>業種別</CardTitle>
                 </CardHeader>
-                <CardContent className='pl-2'>
+                <CardContent className='pl-2 overflow-hidden'>
                   <SimplePieChart data={data.industryPie} />
                 </CardContent>
               </Card>
