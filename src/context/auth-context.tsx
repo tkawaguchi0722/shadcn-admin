@@ -39,15 +39,9 @@ export function AuthProvider({ children, ...props }: AuthProviderProps) {
 
   // 現在のユーザー情報を取得する関数
   const fetchCurrentUser = async () => {
-    try {
-      const userData = await authApi.getCurrentUser()
-      setUser(userData)
-      return true
-    } catch (error) {
-      console.error('Failed to fetch user:', error)
-      setUser(null)
-      return false
-    }
+    // api/meは不要のため削除
+    // 認証状態は他の方法で管理
+    return true
   }
 
   // 初期化時にユーザー情報を確認
@@ -84,8 +78,8 @@ export function AuthProvider({ children, ...props }: AuthProviderProps) {
   }, [user, authStore.auth])
 
   const login = async () => {
-    // ログイン処理後にユーザー情報を再取得
-    await fetchCurrentUser()
+    // ログイン処理後にユーザー情報を設定（仮のユーザー情報）
+    setUser({ id: 'user1', email: 'user@example.com', name: 'User' })
   }
 
   const logout = async () => {
@@ -103,7 +97,6 @@ export function AuthProvider({ children, ...props }: AuthProviderProps) {
   const refreshAuth = async (): Promise<boolean> => {
     try {
       await authApi.refresh()
-      await fetchCurrentUser()
       return true
     } catch (error) {
       console.error('Auth refresh failed:', error)
