@@ -11,6 +11,14 @@ export interface SnsSuggestRankingItem {
   }
 }
 
+// API実際のレスポンス構造
+export interface ApiSnsSuggestRankingItem {
+  snsSuggestId: number
+  value: string
+  rank: number
+  openRate: number
+}
+
 export interface SnsSuggestApiResponse {
   total: number
   items: SnsSuggestRankingItem[]
@@ -56,7 +64,7 @@ export interface CrossAnalysisItem {
 }
 
 export interface DashboardData {
-  snsSuggestRanking: SnsSuggestApiResponse
+  snsSuggestRanking: ApiSnsSuggestRankingItem[]
   participants?: StatCard
   answersCount: StatCard
   snsSuggestCount: StatCard
