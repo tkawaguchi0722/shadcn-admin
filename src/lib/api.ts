@@ -1,8 +1,64 @@
 // リフレッシュ処理の重複を防ぐためのPromise
 let refreshPromise: Promise<boolean> | null = null
 
+// CSRFトークンを管理するクラス
+class CSRFTokenManager {
+  private token: string | null = null
+
+  setToken(token: string) {
+    this.token = token
+  }
+
+  getToken(): string | null {
+    return this.token
+  }
+
+  clearToken() {
+    this.token = null
+  }
+
+  // CSRFトークンを取得するAPI呼び出し
+  async fetchToken(): Promise<string | null> {
+    try {
+      const baseUrl = import.meta.env.MODE === 'production' 
+        ? `${import.meta.env.VITE_API_TARGET}/api`
+        : '/api'
+      
+      const response = await fetch(`${baseUrl}/csrf-token`, {
+        method: 'GET',
+        credentials: 'include',
+      })
+
+      if (response.ok) {
+        const data = await response.json()
+        this.setToken(data.csrf_token)
+        return data.csrf_token
+      }
+      return null
+    } catch (error) {
+      console.error('CSRF token fetch error:', error)
+      return null
+    }
+  }
+}
+
+// CSRFトークンマネージャーのインスタンス
+const csrfManager = new CSRFTokenManager()
+
 // API呼び出し用のfetchラッパー
 export const apiClient = {
+  // CSRF認証が必要なエンドポイントを判定
+  requiresCSRF(endpoint: string, method: string = 'GET'): boolean {
+    const csrfEndpoints = [
+      { path: '/posts/', methods: ['GET', 'POST', 'PUT', 'DELETE'] },
+      { path: '/line/broadcast/', methods: ['POST'] }
+    ]
+    
+    return csrfEndpoints.some(({ path, methods }) => 
+      endpoint.includes(path) && methods.includes(method.toUpperCase())
+    )
+  },
+
   async request<T = any>(
     endpoint: string,
     options: RequestInit = {},
@@ -14,6 +70,7 @@ export const apiClient = {
       : '/api'
     
     const url = endpoint.startsWith('http') ? endpoint : `${baseUrl}${endpoint}`
+    const method = options.method || 'GET'
     
     const config: RequestInit = {
       credentials: 'include',
@@ -22,6 +79,23 @@ export const apiClient = {
         ...options.headers,
       },
       ...options,
+    }
+
+    // CSRF認証が必要な場合はトークンを追加
+    if (this.requiresCSRF(endpoint, method)) {
+      let csrfToken = csrfManager.getToken()
+      
+      // CSRFトークンがない場合は取得
+      if (!csrfToken) {
+        csrfToken = await csrfManager.fetchToken()
+      }
+      
+      if (csrfToken) {
+        config.headers = {
+          ...config.headers,
+          'X-CSRF-Token': csrfToken,
+        }
+      }
     }
 
     try {
@@ -149,11 +223,17 @@ export const apiClient = {
 // 認証関連のAPI
 export const authApi = {
   async login(email: string, password: string) {
-    return apiClient.post('/login', { email, password })
+    const result = await apiClient.post('/login', { email, password })
+    // ログイン成功後にCSRFトークンを取得
+    await csrfManager.fetchToken()
+    return result
   },
 
   async logout() {
-    return apiClient.post('/logout')
+    const result = await apiClient.post('/logout')
+    // ログアウト時にCSRFトークンをクリア
+    csrfManager.clearToken()
+    return result
   },
 
   async getCurrentUser() {
@@ -163,4 +243,22 @@ export const authApi = {
   async refresh() {
     return apiClient.post('/refresh')
   },
+
+  // CSRFトークンを手動で取得する関数
+  async fetchCSRFToken() {
+    return csrfManager.fetchToken()
+  },
+
+  // CSRFトークンを取得する関数
+  getCSRFToken() {
+    return csrfManager.getToken()
+  },
+
+  // CSRFトークンをクリアする関数
+  clearCSRFToken() {
+    csrfManager.clearToken()
+  },
 }
+
+// CSRFマネージャーをエクスポート（必要に応じて外部からアクセス可能）
+export { csrfManager }
