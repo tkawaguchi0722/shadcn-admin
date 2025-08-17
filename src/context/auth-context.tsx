@@ -59,6 +59,30 @@ export function AuthProvider({ children, ...props }: AuthProviderProps) {
     initializeAuth()
   }, [])
 
+  // 定期的なトークンリフレッシュ（15分間隔）
+  useEffect(() => {
+    if (!user) return
+
+    const refreshInterval = setInterval(async () => {
+      try {
+        console.log('定期的なトークンリフレッシュを実行中...')
+        await authApi.refresh()
+        console.log('定期的なトークンリフレッシュが成功しました')
+      } catch (error) {
+        console.error('定期的なトークンリフレッシュに失敗:', error)
+        // リフレッシュに失敗した場合はユーザー情報を再確認
+        const isStillValid = await fetchCurrentUser()
+        if (!isStillValid) {
+          // 完全にセッションが無効になった場合はログアウト
+          setUser(null)
+          authStore.auth.reset()
+        }
+      }
+    }, 15 * 60 * 1000) // 15分間隔
+
+    return () => clearInterval(refreshInterval)
+  }, [user, authStore.auth])
+
   const login = async () => {
     // ログイン処理後にユーザー情報を再取得
     await fetchCurrentUser()
